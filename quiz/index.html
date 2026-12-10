@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="quiz-app">
+    <header class="quiz-header">
+      <h1>Quick Quiz</h1>
+      <p>Question <span id="question-number">1</span> of <span id="total-questions">10</span></p>
+    </header>
+
+    <section class="quiz-card" aria-labelledby="question-text">
+      <div class="progress" aria-label="Quiz progress">
+        <span class="progress-bar"></span>
+      </div>
+
+      <h2 id="question-text">What does HTML stand for?</h2>
+
+      <form class="options">
+        <label class="option">
+          <input type="radio" name="answer" value="A">
+          <span class="option-letter">A</span>
+          <span>Hyper Text Markup Language</span>
+        </label>
+
+        <label class="option">
+          <input type="radio" name="answer" value="B">
+          <span class="option-letter">B</span>
+          <span>High Tech Modern Language</span>
+        </label>
+
+        <label class="option">
+          <input type="radio" name="answer" value="C">
+          <span class="option-letter">C</span>
+          <span>Hyperlink and Text Markup Language</span>
+        </label>
+
+        <label class="option">
+          <input type="radio" name="answer" value="D">
+          <span class="option-letter">D</span>
+          <span>Home Tool Markup Language</span>
+        </label>
+      </form>
+
+      <div class="quiz-actions">
+        <button type="button" class="next-button" disabled>Next</button>
+      </div>
+    </section>
+  </main>
+  <script src="index.js" defer></script>
+</body>
+</html>
