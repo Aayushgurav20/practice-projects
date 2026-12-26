@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Weather App</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>Weather</span>
+        </div>
+        <p id="status" class="status">Loading weather...</p>
+      </header>
+
+      <form id="search-form" class="search" autocomplete="off">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input
+          id="city-input"
+          type="search"
+          placeholder="Search any city..."
+          aria-label="Search city"
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded="false"
+          aria-controls="suggestions"
+        />
+        <ul id="suggestions" class="suggestions hidden" role="listbox"></ul>
+      </form>
+
+      <section id="weather" class="hero hidden">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-top">
+          <div>
+            <p id="location" class="location"></p>
+            <p id="time" class="time"></p>
+          </div>
+          <div class="weather-art" aria-hidden="true">
+            <div class="sun"></div>
+            <div class="cloud"></div>
+          </div>
+        </div>
+        <div class="hero-main">
+          <p id="temperature" class="temperature"></p>
+          <span class="badge">Hourly</span>
+        </div>
+      </section>
+
+      <section class="card chart-card">
+        <div class="card-head">
+          <h2>24-hour trend</h2>
+          <span id="chart-readout" class="hint"></span>
+        </div>
+        <svg id="chart" viewBox="0 0 600 170" role="img" aria-label="Temperature curve for the next 24 hours">
+          <defs>
+            <linearGradient id="chart-fill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffde00" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="#ffde00" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <path id="chart-area" fill="url(#chart-fill)" />
+          <path id="chart-line" pathLength="1" />
+          <line id="chart-cursor" y1="0" y2="170" />
+          <circle id="chart-dot" r="5" />
+        </svg>
+      </section>
+
+      <section class="card advice-card">
+        <div class="card-head">
+          <h2>Commute &amp; outfit</h2>
+          <span id="advice-time" class="hint"></span>
+        </div>
+        <div id="advice-list" class="advice-list"></div>
+      </section>
+
+      <section class="card forecast">
+        <div class="card-head">
+          <h2>Next hours</h2>
+          <span class="hint" aria-hidden="true">scroll →</span>
+        </div>
+        <ul id="hourly-list" class="hourly-list"></ul>
+      </section>
+    </main>
+
+    <script src="advisor.js"></script>
+    <script src="index.js"></script>
+  </body>
+</html>
